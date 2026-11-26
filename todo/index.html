@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TodoMVC</title>
+  </head>
+  <body class="min-h-screen min-w-[320px] bg-[#f5f5f5] px-4.5 font-light text-[#4d4d4d] font-['Helvetica_Neue',Helvetica,Arial,sans-serif]">
+    <section class="mx-auto w-full max-w-137.5">
+      <header class="text-center">
+        <h1 class="pb-6 text-[80px] font-thin leading-none text-[#b83f45] max-[420px]:text-[64px]">todos</h1>
+      </header>
+
+      <main class="w-full">
+        <input
+          id="todoInput"
+          type="text"
+          placeholder="What needs to be done?"
+          class="block h-16.25 w-full border border-[#e6e6e6] bg-white px-4 py-4 pl-9.5 text-2xl text-[#4d4d4d] shadow-[0_2px_5px_#0000001a] placeholder:italic placeholder:text-[#a4a9b5] focus:border-[#d08686] focus:shadow-[0_0_2px_#d08686,0_2px_6px_#d3d3d3] focus:outline-none max-[420px]:text-xl"
+          aria-label="What needs to be done?"
+        />
+        <ul id="todoList" class="m-0 list-none p-0"></ul>
+      </main>
+
+      <footer class="mt-10 flex flex-col items-center gap-1.5 text-center text-[11.5px] text-[#666]">
+        <p>Double-click to edit a todo</p>
+        <p>Created by the TodoMVC Team</p>
+        <p>Part of TodoMVC</p>
+      </footer>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
