@@ -6,6 +6,7 @@ const filterButtons = document.querySelector("#filters");
 let currentFilter = localStorage.getItem("filter") || "all";
 const todoCount = document.querySelector("#todoCount");
 const clearCompletedButton = document.querySelector("#clear-completed");
+const toggleAllButton = document.querySelector("#toggle-all");
 
 // Local storage
 const savedTodos = localStorage.getItem("todos");
@@ -34,6 +35,7 @@ function addTodo(){
 // Render the todo item as a list on the html
 function renderTodos() {
   todoList.replaceChildren();
+  toggleAllButton.hidden = true;
   let filteredTodos = todos;
   
   if(currentFilter === "active"){
@@ -42,6 +44,7 @@ function renderTodos() {
   if(currentFilter === "completed"){
     filteredTodos = todos.filter((todo) => todo.completed);
   }
+  if(todos.length > 0) toggleAllButton.hidden = false;
 
   filteredTodos.forEach((todo) => {
     const item = document.createElement("li");
@@ -114,13 +117,21 @@ function renderTodos() {
     });
   });
 
-  clearCompletedButton.addEventListener("click", () => {
-    clearCompleted();
-  })
-
   const activeCount = todos.filter((todo) => !todo.completed).length;
 
   todoCount.textContent = `${activeCount} ${activeCount === 1 ? "item" : "items"} left!`;
+}
+
+// Selects all the todo
+function toggleAll() {
+  const allCompleted = todos.every((todo) => todo.completed);
+  
+  todos.forEach((todo) => {
+    todo.completed = !allCompleted;
+  });
+
+  saveTodos();
+  renderTodos();
 }
 
 // Remove the completed todos
@@ -152,5 +163,13 @@ filterButtons.addEventListener("click", (event) => {
   localStorage.setItem("filter", currentFilter);
   renderTodos();
 });
+
+clearCompletedButton.addEventListener("click", () => {
+  clearCompleted();
+});
+
+toggleAllButton.addEventListener("click", () => {
+  toggleAll();
+})
 
 renderTodos();
