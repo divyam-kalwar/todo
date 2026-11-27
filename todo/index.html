@@ -22,11 +22,14 @@
         />
         <ul id="todoList" class="m-0 list-none p-0"></ul>
 
-        <div id="filters">
+        <div id="filters" class="flex flex-row gap-2">
+          <p id="todoCount"></p>
+
           <button data-filter="all">All</button>
           <button data-filter="active">Active</button>
           <button data-filter="completed">Completed</button>
-          <p id="todoCount"></p>
+          
+          <button id="clear-completed" type="button"> Clear completed</button>
         </div>
         
       </main>

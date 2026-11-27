@@ -4,6 +4,8 @@ const todoInput = document.querySelector("#todoInput");
 const todoList = document.querySelector("#todoList");
 const filterButtons = document.querySelector("#filters");
 let currentFilter = localStorage.getItem("filter") || "all";
+const todoCount = document.querySelector("#todoCount");
+const clearCompletedButton = document.querySelector("#clear-completed");
 
 // Local storage
 const savedTodos = localStorage.getItem("todos");
@@ -111,6 +113,21 @@ function renderTodos() {
       });
     });
   });
+
+  clearCompletedButton.addEventListener("click", () => {
+    clearCompleted();
+  })
+
+  const activeCount = todos.filter((todo) => !todo.completed).length;
+
+  todoCount.textContent = `${activeCount} ${activeCount === 1 ? "item" : "items"} left!`;
+}
+
+// Remove the completed todos
+function clearCompleted() {
+  todos = todos.filter((todo) => !todo.completed);
+  saveTodos();
+  renderTodos();
 }
 
 // Delete the todo

@@ -1,1 +1,5 @@
 @import "tailwindcss";
+
+#filters button {
+  cursor: pointer;
+}
