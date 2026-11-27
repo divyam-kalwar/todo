@@ -3,3 +3,15 @@
 button {
   cursor: pointer;
 }
+
+.todo-app:has(#todoList:empty)::before,
+.todo-app:has(#todoList:empty)::after {
+  display: none;
+}
+
+.todo-checkbox:checked::after {
+  color: #5dc2af;
+  content: "✓";
+  font-size: 20px;
+  line-height: 1;
+}

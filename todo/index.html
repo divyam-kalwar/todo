@@ -6,36 +6,46 @@
 
     <title>TodoMVC</title>
   </head>
-  <body class="min-h-screen min-w-[320px] bg-[#f5f5f5] px-4.5 font-light text-[#4d4d4d] font-['Helvetica_Neue',Helvetica,Arial,sans-serif]">
+  <body class="min-h-screen min-w-[320px] bg-[#f5f5f5] px-4.5 font-light text-[#4d4d4d] font-['Helvetica_Neue',Helvetica,Arial,sans-serif] max-sm:px-3">
     <section class="mx-auto w-full max-w-137.5">
       <header class="text-center">
-        <h1 class="pb-6 text-[80px] font-thin leading-none text-[#b83f45] max-[420px]:text-[64px]">todos</h1>
+        <h1 class="mb-12.5 text-[80px] font-thin leading-none text-[#b83f45] max-[420px]:text-[64px]">todos</h1>
       </header>
 
-      <main class="w-full">
-        <button id="toggle-all" type="button">v</button>
-        <input
-          id="todoInput"
-          type="text"
-          placeholder="What needs to be done?"
-          class="block h-16.25 w-full border border-[#e6e6e6] bg-white pl-9.5 text-2xl text-[#4d4d4d] shadow-[0_2px_5px_#0000001a] placeholder:italic placeholder:text-[#a4a9b5] focus:border-[#d08686] focus:shadow-[0_0_2px_#d08686,0_2px_6px_#d3d3d3] focus:outline-none max-[420px]:text-xl"
-          aria-label="What needs to be done?"
-        />
-        <ul id="todoList" class="m-0 list-none p-0"></ul>
+      <main class="todo-app relative isolate w-full shadow-[0_2px_5px_#00000026] before:absolute before:-bottom-2 before:left-2 before:right-2 before:h-1 before:bg-white before:shadow-[0_1px_2px_#0000001a] before:content-[''] before:z-[-1] after:absolute after:-bottom-1 after:left-1 after:right-1 after:h-1 after:bg-white after:shadow-[0_1px_2px_#0000001a] after:content-[''] after:z-[-1]">
+        <div class="relative flex h-16.25 items-center border border-[#e6e6e6] bg-white focus-within:z-10 focus-within:outline focus-within:outline-[#d08686]">
+          <button
+            id="toggle-all"
+            type="button"
+            aria-label="Toggle all todos"
+            class="flex h-full w-12 shrink-0 items-center justify-center text-[#999] hover:text-[#555] focus-visible:z-10 focus-visible:outline focus-visible:outline-[#d08686]"
+          >
+            <span aria-hidden="true" class="inline-block h-2 w-2 rotate-45 border-b-[3px] border-r-[3px] border-current"></span>
+          </button>
 
-        <div id="filters" class="flex flex-row gap-2">
-          <p id="todoCount"></p>
-
-          <button data-filter="all">All</button>
-          <button data-filter="active">Active</button>
-          <button data-filter="completed">Completed</button>
-          
-          <button id="clear-completed" type="button"> Clear completed</button>
+          <input
+            id="todoInput"
+            type="text"
+            placeholder="What needs to be done?"
+            class="relative z-0 h-full min-w-0 flex-1 border-0 bg-white pl-3.75 text-[24px] font-light text-[#4d4d4d] placeholder:italic placeholder:text-[#a4a4a4] focus:z-10 focus:outline-none max-[420px]:text-xl"
+            aria-label="What needs to be done?"
+          />
         </div>
-        
+
+        <ul id="todoList" class="m-0 flex list-none flex-col p-0"></ul>
+
+        <div id="filters" class="flex min-h-11 items-center gap-2 border-t border-[#e6e6e6] bg-white px-4 text-sm max-[420px]:flex-wrap max-[420px]:gap-x-1 max-[420px]:gap-y-1 max-[420px]:py-2 max-[420px]:text-xs">
+          <p id="todoCount" class="m-0 mr-auto whitespace-nowrap"></p>
+
+          <button data-filter="all" type="button" class="rounded border border-transparent px-1.5 py-0.5 hover:border-[#b83f45] aria-pressed:border-[#b83f45]">All</button>
+          <button data-filter="active" type="button" class="rounded border border-transparent px-1.5 py-0.5 hover:border-[#b83f45] aria-pressed:border-[#b83f45]">Active</button>
+          <button data-filter="completed" type="button" class="rounded border border-transparent px-1.5 py-0.5 hover:border-[#b83f45] aria-pressed:border-[#b83f45]">Completed</button>
+
+          <button id="clear-completed" type="button" class="ml-auto whitespace-nowrap hover:underline">Clear completed</button>
+        </div>
       </main>
 
-      <footer class="mt-10 flex flex-col items-center gap-1.5 text-center text-[11.5px] text-[#666]">
+      <footer class="mt-14 flex flex-col items-center gap-1.5 text-center text-[11px] text-[#565656]">
         <p>Double-click to edit a todo</p>
         <p>Created by the TodoMVC Team</p>
         <p>Part of TodoMVC</p>

@@ -36,6 +36,7 @@ function addTodo(){
 function renderTodos() {
   todoList.replaceChildren();
   toggleAllButton.hidden = true;
+  filterButtons.hidden = todos.length === 0;
   let filteredTodos = todos;
   
   if(currentFilter === "active"){
@@ -46,8 +47,15 @@ function renderTodos() {
   }
   if(todos.length > 0) toggleAllButton.hidden = false;
 
+  filterButtons.querySelectorAll("[data-filter]").forEach((button) => {
+    const isSelected = button.dataset.filter === currentFilter;
+    button.setAttribute("aria-pressed", String(isSelected));
+  });
+  clearCompletedButton.hidden = !todos.some((todo) => todo.completed);
+
   filteredTodos.forEach((todo) => {
     const item = document.createElement("li");
+    item.className = "group flex min-h-[60px] items-center border-b border-[#ededed] bg-white px-2";
     const checkbox = document.createElement("input");
     const span = document.createElement("span");
     const deleteButton = document.createElement("button");
@@ -57,6 +65,11 @@ function renderTodos() {
     checkbox.type = "checkbox";
     checkbox.checked = todo.completed;
     span.textContent = todo.text;
+    checkbox.className = "todo-checkbox grid h-8 w-8 shrink-0 appearance-none place-items-center rounded-full border border-[#ccc] checked:border-[#5dc2af] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d08686]";
+    checkbox.setAttribute("aria-label", `Mark ${todo.text} as ${todo.completed ? "active" : "completed"}`);
+    span.className = `ml-5 min-w-0 flex-1 break-words py-3 text-2xl ${todo.completed ? "text-[#a3a3a3] line-through" : ""}`;
+    deleteButton.className = "ml-3 h-8 w-8 shrink-0 text-2xl leading-none text-[#999] opacity-0 transition-opacity hover:text-[#b83f45] focus:opacity-100 group-hover:opacity-100";
+    deleteButton.setAttribute("aria-label", `Delete ${todo.text}`);
 
     item.appendChild(checkbox);
     item.appendChild(span);
@@ -80,6 +93,7 @@ function renderTodos() {
       const editInput = document.createElement("input");
       editInput.type = "text";
       editInput.value = todo.text;
+      editInput.className = "ml-5 min-w-0 flex-1 border border-[#d08686] px-2 py-3 text-2xl text-[#4d4d4d] outline-none";
       span.replaceWith(editInput);
       editInput.focus();
 
